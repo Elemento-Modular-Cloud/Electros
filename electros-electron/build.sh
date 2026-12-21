@@ -82,7 +82,16 @@ for platform in "${platforms[@]}"; do
           npm install sharp
         fi
 
-        ELECTROS_VERSION="$version" npm run build -- --"$platform" --"$arch"
+        # @electron/rebuild >= 4 refuses to cross-compile node-gyp modules across OSes
+        # (e.g. win from macOS/Linux). The only native deps (cpu-features / ssh2 crypto)
+        # are optional with a pure-JS fallback, so skip the source rebuild there.
+        extra_builder_args=()
+        host_os="$(uname -s)"
+        if [ "$platform" == "win" ] && [[ "$host_os" != MINGW* && "$host_os" != MSYS* && "$host_os" != CYGWIN* ]]; then
+            extra_builder_args+=(--config.npmRebuild=false)
+        fi
+
+        ELECTROS_VERSION="$version" npm run build -- --"$platform" --"$arch" "${extra_builder_args[@]}"
         mkdir -p "${build_dir}/${platform}/${arch}"
         if [ "$platform" == "mac" ]; then
             mv "${dist_dir}/Electros-${clean_version}_mac-${arch}.dmg" "${build_dir}/${platform}/${arch}/Electros-${version}-mac-${arch}.dmg"

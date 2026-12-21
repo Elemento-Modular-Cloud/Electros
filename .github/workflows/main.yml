@@ -203,6 +203,16 @@ jobs:
         run: |
           ENTITLEMENTS="$GITHUB_WORKSPACE/electros-electron/entitlements.plist"
 
+          # Free disk space: everything needed is already inside the built DMG
+          echo "Disk before cleanup:"; df -h /
+          rm -rf "$GITHUB_WORKSPACE/electros-electron/node_modules" \
+                 "$GITHUB_WORKSPACE/electros-electron/gui-src/node_modules" \
+                 "$GITHUB_WORKSPACE/electros-electron/synthetic-daemons-bundle" \
+                 "$GITHUB_WORKSPACE/synthetic-daemons/node_modules" \
+                 "$GITHUB_WORKSPACE/node_modules" \
+                 "$HOME/Library/Caches/electron" "$HOME/Library/Caches/electron-builder"
+          echo "Disk after cleanup:"; df -h /
+
           # Load keychain
           security default-keychain -s build.keychain
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
@@ -289,12 +299,17 @@ jobs:
           echo "Creating new DMG with notarized .app..."
           mv "./Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.dmg" "./original.dmg"
           hdiutil convert "./original.dmg" -format UDRW -o "./temp.dmg"
+          rm -f "./original.dmg"
+          # Grow the image so the stapled .app always fits (electron-builder sizes it tightly)
+          NEW_MB=$(( $(stat -f%z "./temp.dmg") / 1048576 + 500 ))
+          hdiutil resize -size "${NEW_MB}m" "./temp.dmg" || echo "WARNING: hdiutil resize failed, continuing"
           VOLUME_NAME=$(hdiutil attach -nobrowse "./temp.dmg" | tail -1 | awk '{$1=$2=""; print substr($0,3)}')
+          df -h "$VOLUME_NAME"
           rm -rf "$VOLUME_NAME/Electros.app"
           cp -R "./Electros.app" "$VOLUME_NAME/"
           hdiutil detach "$VOLUME_NAME"
           hdiutil convert "./temp.dmg" -format UDZO -o "./Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.dmg"
-          rm "./temp.dmg" "./original.dmg"
+          rm -f "./temp.dmg" "./original.dmg"
 
           # Sign the DMG
           echo "Signing DMG..."
