@@ -1,7 +1,7 @@
 #! /bin/bash
 
 # Install dependencies
-npm install
+npm i
 
-cd ../elemento-gui-new
-npm install
+cd ./gui-src || return 1
+npm i

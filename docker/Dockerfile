@@ -29,7 +29,7 @@
 FROM node:24.11.0 AS bundler
 
 WORKDIR /build
-COPY /elemento-gui-new /build
+COPY /electros-electron/gui-src /build
 
 RUN npm i
 #ENV JS_INCLUDE_MAPS=true

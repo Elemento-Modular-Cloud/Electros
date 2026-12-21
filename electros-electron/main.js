@@ -8,7 +8,7 @@ const {globalShortcut} = require('electron');
 // Import handlers from separate files. They are apparently unused since called by name in the preload.js
 const configHandlers = require('./js/config-ipc');
 const titlebarHandlers = require('./js/titlebar-ipc');
-const {Loaders} = require("./common/Loaders");
+const {Loaders, GUI_ROOT} = require("./common/Loaders");
 const {WindowOptions} = require("./common/WindowOptions");
 const {BuildMenuTemplate} = require("./common/MenuBar");
 const {PortHandler} = require("./common/PortHandler");
@@ -370,6 +370,7 @@ ipcMain.handle('open-dot-config', async (event, {file = null}) => {
 });
 
 
+// TODO)) CHECK!!!!
 ipcMain.handle('open-ssh', async (event, connectionDetails) => {
     const sshWindow = new BrowserWindow({
         width: 1024,

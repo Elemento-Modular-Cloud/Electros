@@ -14,7 +14,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Root of electros-electron (where this script lives)
 const ELECTRON_ROOT   = resolve(__dirname);
 // Root of elemento-gui-new (sibling folder)
-const GUI_ROOT        = resolve(__dirname, "../elemento-gui-new");
+const GUI_ROOT        = resolve(__dirname, "./gui-src");
 // Where Vite drops its output
 const DIST_SRC        = resolve(GUI_ROOT, "dist-renderer");
 // Where Electron expects the renderer
@@ -37,7 +37,7 @@ function run(cmd, cwd = __dirname) {
 function cleanup() {
     log("Cleaning up staged build files…");
     let removed = false;
-    for (const dir of [DIST_DEST, SYNTHETIC_BUNDLE]) {
+    for (const dir of [DIST_DEST, DIST_SRC, SYNTHETIC_BUNDLE]) {
         if (existsSync(dir)) {
             rmSync(dir, { recursive: true, force: true });
             ok(`${dir} removed.`);

@@ -11,10 +11,10 @@ echo "Updating GUI elemento-gui-new..."
 git submodule update --remote elemento-gui-new
 
 echo "Updating nested submodules..."
-cd elemento-gui-new
+cd electros-electron/gui-src || return 1
 git submodule init
 git submodule update --remote
-cd - > /dev/null
+cd - > /dev/null || return 1
 
 echo "Setup complete!"
 
@@ -26,16 +26,16 @@ for dir in electros-*/; do
         
         if [ -f "${dir}setup.sh" ]; then
             echo "Running setup script in $dir..."
-            cd "$dir"
+            cd "$dir" || return 1
             bash setup.sh
-            cd - > /dev/null
+            cd - > /dev/null || return 1
         fi
         
         if [ -f "${dir}install.sh" ]; then
             echo "Running install script in $dir..."
-            cd "$dir"
+            cd "$dir" || return 1
             bash install.sh
-            cd - > /dev/null
+            cd - > /dev/null || return 1
         fi
     fi
 done
