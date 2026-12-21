@@ -39,7 +39,7 @@ jobs:
       tag_name: ${{ steps.set.outputs.tag_name }}
     steps:
       - name: "Checkout code"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CI_TOKEN }}
           submodules: recursive
@@ -60,7 +60,7 @@ jobs:
     if: github.ref_name == 'develop' || github.event_name == 'schedule'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CI_TOKEN }}
           submodules: recursive
@@ -102,7 +102,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CI_TOKEN }}
           submodules: recursive
@@ -114,6 +114,11 @@ jobs:
       #          cd ./elemento-gui-new || exit 1
       #          git fetch origin develop --force
       #          git reset --hard origin/develop
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Setup step
         if: runner.os != 'Windows'
@@ -163,7 +168,7 @@ jobs:
         shell: bash
 
       - name: Upload un-notarized & un-stapled DMG artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: matrix.os == 'mac'
         with:
           name: Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}-unsigned.dmg
@@ -302,28 +307,28 @@ jobs:
         shell: bash
 
       - name: Upload Apple notarize logs artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: matrix.os == 'mac'
         with:
           name: ${{ matrix.os }}-${{ matrix.arch }}-notarize.log
           path: electros-electron/build/${{ matrix.os }}/${{ matrix.arch }}/${{ matrix.os }}-${{ matrix.arch }}-notarize.log electros-electron/build/${{ matrix.os }}/${{ matrix.arch }}/app-${{ matrix.os }}-${{ matrix.arch }}-notarize.log
 
       - name: Upload Apple notarize
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: matrix.os == 'mac'
         with:
           name: Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.dmg
           path: electros-electron/build/${{ matrix.os }}/${{ matrix.arch }}/Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.dmg
 
       - name: Upload win exe artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: matrix.os == 'win'
         with:
           name: Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.exe
           path: electros-electron/build/${{ matrix.os }}/${{ matrix.arch }}/Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}.exe
 
       - name: Upload linux artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: matrix.os == 'linux'
         with:
           name: Electros-${{ needs.set-tag.outputs.tag_name }}-${{ matrix.os }}-${{ matrix.arch }}-artifacts
@@ -387,7 +392,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Upload checksums artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: checksums-${{ matrix.os }}-${{ matrix.arch }}
           path: electros-electron/build/checksums-${{ matrix.os }}-${{ matrix.arch }}.txt
@@ -399,13 +404,13 @@ jobs:
     if: github.event_name == 'schedule' && github.ref_name == 'develop'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CI_TOKEN }}
           ref: "develop"
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
 
@@ -459,7 +464,7 @@ jobs:
       # build and push the docker image to ghcr.io
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.CI_TOKEN }}
           submodules: recursive
@@ -471,7 +476,7 @@ jobs:
           ./populate_daemons.sh --platform linux --arch x64 --develop
 
       - name: Login to GHCR
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
