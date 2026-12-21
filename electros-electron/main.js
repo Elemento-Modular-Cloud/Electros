@@ -64,7 +64,7 @@ app.on('second-instance', (event, argv) => {
 
 
 function createMainWindow() {
-    const win = WindowProvider(`gui-src/electros/electros.html`,
+    const win = WindowProvider(`electros/electros.html`,
       {
           width: 1800,
           height: 1200,

@@ -37,7 +37,7 @@ function run(cmd, cwd = __dirname) {
 function cleanup() {
     log("Cleaning up staged build files…");
     let removed = false;
-    for (const dir of [DIST_DEST, SYNTHETIC_BUNDLE]) {
+    for (const dir of [DIST_DEST, DIST_SRC, SYNTHETIC_BUNDLE]) {
         if (existsSync(dir)) {
             rmSync(dir, { recursive: true, force: true });
             ok(`${dir} removed.`);

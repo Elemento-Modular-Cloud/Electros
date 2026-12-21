@@ -14,8 +14,8 @@
     },
     "scripts": {
         "synthetic-daemons": "npm run start --prefix ../synthetic-daemons",
-        "start": "concurrently --kill-others --names \"vite,electron\" -c \"green,yellow\" -l 10 --pad-prefix -P \"vite\" \"electron . --trace-warnings --v=1 {@}\" --",
-        "dev": "vite",
+        "start": "concurrently --kill-others --names \"vite,electron\" -c \"green,yellow\" -l 10 --pad-prefix -P \"vite --config gui-src/vite.config.mjs\" \"electron . --trace-warnings --v=1 {@}\" --",
+        "dev": "vite --config gui-src/vite.config.mjs",
         "build": "node build.mjs",
         "build:nosign": "node build.mjs --config.mac.identity=null",
         "pack": "node build.mjs --dir",
@@ -51,7 +51,11 @@
             "!**/node_modules/*/{benchmark,coverage,example,examples}/**/*",
             "!**/node_modules/**/*.{ts,map,md,txt,log,yml,yaml}",
             "!**/*.sh",
-            "!synthetic-daemons-bundle/**/*"
+            "!synthetic-daemons-bundle/**/*",
+            "!gui-src/**/*",
+            "gui-src/electros/css/themes.css",
+            "gui-src/electros/css/form-controls.css",
+            "gui-src/electros.iconset/tray_*"
         ],
         "asarUnpack": [
             "**/node_modules/sharp/**/*",
@@ -60,7 +64,7 @@
             "configs/**"
         ],
         "win": {
-            "icon": "electros.iconset/electros.ico",
+            "icon": "gui-src/electros.iconset/electros.ico",
             "target": [
                 {
                     "target": "nsis",
@@ -72,7 +76,7 @@
             "requestedExecutionLevel": "asInvoker"
         },
         "mac": {
-            "icon": "electros.iconset/electros.icns",
+            "icon": "gui-src/electros.iconset/electros.icns",
             "target": {
                 "target": "dmg",
                 "arch": [
@@ -95,7 +99,7 @@
             ]
         },
         "linux": {
-            "icon": "electros.iconset",
+            "icon": "gui-src/electros.iconset",
             "target": [
                 "AppImage",
                 "deb",
