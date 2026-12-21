@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 
+export const GUI_ROOT = path.join(import.meta.dirname, '..', 'gui-src')
 
 export class Loaders {
     Css = {
@@ -19,8 +20,8 @@ export class Loaders {
         try {
             this.Css.Titlebar = fs.readFileSync(path.join(__dirname, 'titlebar', 'titlebar.css'), 'utf8');
             const titlebarTempJs = fs.readFileSync(path.join(__dirname, 'titlebar', 'titlebar.js'), 'utf8');
-            this.Css.Themes = fs.readFileSync(path.join(__dirname, 'electros', 'css', 'themes.css'), 'utf8');
-            this.Css.FormControl = fs.readFileSync(path.join(__dirname, 'electros', 'css', 'form-controls.css'), 'utf8');
+            this.Css.Themes = fs.readFileSync(path.join(GUI_ROOT, 'electros', 'css', 'themes.css'), 'utf8');
+            this.Css.FormControl = fs.readFileSync(path.join(GUI_ROOT, 'electros', 'css', 'form-controls.css'), 'utf8');
 
             this.Js.Themes = `
             var theme = document.createElement('style');

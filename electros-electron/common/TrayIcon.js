@@ -1,6 +1,7 @@
-import { Tray, nativeImage, nativeTheme, Menu, app } from 'electron';
+import {app, Menu, nativeImage, nativeTheme, Tray} from 'electron';
 import path from 'path';
 import {Terminal} from "../windows/Terminal.js";
+import {GUI_ROOT} from "./Loaders.js";
 
 
 export class TrayIcon {
@@ -30,21 +31,20 @@ export class TrayIcon {
         console.log(`The theme is light: ${isLight}`);
 
         if (platform.isMac()) {
-            const templateIcon = path.join(__dirname, 'electros.iconset', 'tray_icon_black_32x32@2x.png');
+            const templateIcon = path.join(GUI_ROOT, 'electros.iconset', 'tray_icon_black_32x32@2x.png');
             const icon = nativeImage.createFromPath(templateIcon);
             icon.setTemplateImage(true);
             return icon;
         }
 
         if (platform.isWin()) {
-            const iconName = path.join(__dirname, 'electros.iconset', 'tray_icon.ico');
+            const iconName = path.join(GUI_ROOT, 'electros.iconset', 'tray_icon.ico');
             return nativeImage.createFromPath(iconName);
         }
 
         if (platform.isLinux()) {
-            const iconName = path.join(__dirname, 'electros.iconset', 'tray_icon.png');
-            const icon = nativeImage.createFromPath(iconName);
-            return icon;
+            const iconName = path.join(GUI_ROOT, 'electros.iconset', 'tray_icon.png');
+            return nativeImage.createFromPath(iconName);
         }
     }
 

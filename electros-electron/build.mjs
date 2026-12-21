@@ -14,7 +14,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Root of electros-electron (where this script lives)
 const ELECTRON_ROOT   = resolve(__dirname);
 // Root of elemento-gui-new (sibling folder)
-const GUI_ROOT        = resolve(__dirname, "../elemento-gui-new");
+const GUI_ROOT        = resolve(__dirname, "./gui-src");
 // Where Vite drops its output
 const DIST_SRC        = resolve(GUI_ROOT, "dist-renderer");
 // Where Electron expects the renderer
