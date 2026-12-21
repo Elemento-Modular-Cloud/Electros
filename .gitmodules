@@ -1,3 +1,3 @@
-[submodule "elemento-gui-new"]
-	path = elemento-gui-new
+[submodule "electros-electron/gui-src"]
+	path = electros-electron/gui-src
 	url = git@github.com:Elemento-Modular-Cloud/elemento-gui-new.git
